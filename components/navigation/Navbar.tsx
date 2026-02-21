@@ -20,20 +20,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="bg-navy text-ivory sticky top-0 z-50 shadow-lg">
+    <nav className="bg-navy text-ivory sticky top-0 z-50 shadow-lg border-b-2 border-purple border-opacity-30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="font-display font-bold text-xl hover:text-purple transition">
+          <Link href="/" className="font-display font-bold text-2xl hover:text-purple transition tracking-tight">
             {siteName}
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex gap-6 items-center">
+          <div className="hidden md:flex gap-8 items-center">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="hover:text-purple transition text-sm font-semibold"
+                className="hover:text-purple transition text-sm font-semibold font-display tracking-wide"
               >
                 {link.label}
               </Link>
@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 rounded hover:bg-purple transition"
+            className="md:hidden p-2 rounded hover:bg-purple hover:bg-opacity-20 transition"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -62,12 +62,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden pb-4 border-t border-purple">
+          <div className="md:hidden pb-4 border-t border-purple border-opacity-30">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block py-2 hover:text-purple transition text-sm font-semibold"
+                className="block py-2 hover:text-purple transition text-sm font-semibold font-display tracking-wide"
               >
                 {link.label}
               </Link>
