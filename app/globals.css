@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #1C1C1E;
+  font-family: 'Freight Text Pro', Georgia, serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Söhne', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+a {
+  transition: color 0.2s ease;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+/* Accessibility */
+:focus {
+  outline: 2px solid #2D1B69;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Mobile Menu */
+.mobile-menu-enter {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Performance */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Form Styles */
+input, textarea, select {
+  font-family: inherit;
+  font-size: 16px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid #2D1B69;
+  outline-offset: 0;
+}

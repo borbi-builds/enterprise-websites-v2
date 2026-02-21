@@ -1,0 +1,83 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { Button } from '@/components/foundation/Button';
+
+interface NavbarProps {
+  siteName: string;
+  navLinks: Array<{ label: string; href: string }>;
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({
+  siteName,
+  navLinks,
+  ctaHref = '#contact',
+  ctaLabel = 'Get Started',
+}) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <nav className="bg-navy text-ivory sticky top-0 z-50 shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <Link href="/" className="font-display font-bold text-xl hover:text-purple transition">
+            {siteName}
+          </Link>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex gap-6 items-center">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="hover:text-purple transition text-sm font-semibold"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Button variant="secondary" size="sm">
+              <Link href={ctaHref}>{ctaLabel}</Link>
+            </Button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden p-2 rounded hover:bg-purple transition"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d={mobileMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
+              />
+            </svg>
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden pb-4 border-t border-purple">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="block py-2 hover:text-purple transition text-sm font-semibold"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Button variant="secondary" size="sm" className="w-full mt-4">
+              <Link href={ctaHref}>{ctaLabel}</Link>
+            </Button>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
