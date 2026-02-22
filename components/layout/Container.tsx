@@ -20,7 +20,7 @@ export const Container: React.FC<ContainerProps> = ({
   };
 
   return (
-    <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidths[maxWidth]} ${className}`}>
+    <div className={`mx-auto px-6 sm:px-12 lg:px-16 ${maxWidths[maxWidth]} ${className}`}>
       {children}
     </div>
   );
@@ -36,7 +36,7 @@ export const Card: React.FC<CardProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`bg-white border border-charcoal rounded-lg p-6 ${className}`}>
+    <div className={`bg-white border border-charcoal rounded-lg p-8 shadow-sm hover:shadow-lg hover:border-purple transition-all duration-300 ${className}`}>
       {children}
     </div>
   );

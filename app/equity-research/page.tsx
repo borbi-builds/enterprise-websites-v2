@@ -23,14 +23,24 @@ export default function EquityResearch() {
       <Navbar siteName="Equity Research" navLinks={navLinks} ctaHref="#contact" />
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-purple to-navy text-ivory py-20">
+      <section className="bg-gradient-to-br from-purple to-navy text-ivory py-32 relative overflow-hidden">
+        {/* Signature Element 1: Data Visualization Accent */}
+        <div className="absolute top-20 right-20 opacity-10">
+          <div className="flex gap-1">
+            <div className="w-1 h-16 bg-ivory"></div>
+            <div className="w-1 h-20 bg-ivory"></div>
+            <div className="w-1 h-12 bg-ivory"></div>
+            <div className="w-1 h-24 bg-ivory"></div>
+          </div>
+        </div>
+        
         <Container>
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="max-w-2xl mx-auto text-center relative z-10">
             <Heading level={1} className="text-ivory mb-6">
-              [PLACEHOLDER: Data-Driven Investment Analysis]
+              Exclusive data-driven analysis with pick accuracy others can't match.
             </Heading>
             <Paragraph size="lg" className="text-ivory mb-8">
-              [PLACEHOLDER: In-depth equity research reports for informed decisions]
+              Sector analysis, company profiles, valuation models, market trends.
             </Paragraph>
             <Button variant="secondary">
               <Link href="#contact">Subscribe Now</Link>
@@ -40,15 +50,20 @@ export default function EquityResearch() {
       </section>
 
       {/* Reports */}
-      <section id="reports" className="py-20 bg-ivory">
+      <section id="reports" className="py-32 bg-ivory">
         <Container>
-          <Heading level={2} className="text-center mb-12">Research Reports</Heading>
+          <Heading level={2} className="text-center mb-16">Research Reports</Heading>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {['Sector Analysis', 'Company Profiles', 'Valuation Models', 'Market Trends'].map((report) => (
-              <Card key={report}>
-                <div className="text-4xl mb-4">📊</div>
-                <Heading level={3} className="mb-3">{report}</Heading>
-                <Paragraph>[PLACEHOLDER: {report} description]</Paragraph>
+            {[
+              { name: 'Sector Analysis', icon: '📊', desc: 'Deep dives into industry trends and dynamics.' },
+              { name: 'Company Profiles', icon: '🏢', desc: 'Detailed financials, management, competitive position.' },
+              { name: 'Valuation Models', icon: '💹', desc: 'DCF, comparables, peer analysis tools.' },
+              { name: 'Market Trends', icon: '📈', desc: 'Macro insights, catalysts, risk factors.' },
+            ].map((report) => (
+              <Card key={report.name}>
+                <div className="text-5xl mb-4">{report.icon}</div>
+                <Heading level={3} className="mb-3">{report.name}</Heading>
+                <Paragraph>{report.desc}</Paragraph>
               </Card>
             ))}
           </div>
@@ -56,24 +71,30 @@ export default function EquityResearch() {
       </section>
 
       {/* Subscription */}
-      <section id="subscription" className="py-20 bg-charcoal text-ivory">
+      <section id="subscription" className="py-32 bg-charcoal text-ivory relative">
+        {/* Signature Element 2: Premium Accent Badge */}
+        <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 opacity-10">
+          <div className="px-8 py-2 border-2 border-purple rounded-full text-purple font-bold">PREMIUM</div>
+        </div>
+        
         <Container>
-          <Heading level={2} className="text-center text-ivory mb-12">Subscription Plans</Heading>
+          <Heading level={2} className="text-center text-ivory mb-16">Subscription Plans</Heading>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { name: 'Basic', price: '[PLACEHOLDER: $X]', reports: 'Up to [PLACEHOLDER: 10]' },
-              { name: 'Professional', price: '[PLACEHOLDER: $XX]', reports: 'Unlimited', highlight: true },
-              { name: 'Enterprise', price: '[PLACEHOLDER: Custom]', reports: 'Custom Access' },
+              { name: 'Basic', price: '$299', reports: '10 reports', highlight: false },
+              { name: 'Professional', price: '$799', reports: 'Unlimited', highlight: true },
+              { name: 'Enterprise', price: 'Custom', reports: 'Full access', highlight: false },
             ].map((plan) => (
               <div
                 key={plan.name}
-                className={`p-6 rounded-lg border-2 ${
+                className={`p-8 rounded-lg border-2 transition-all hover:shadow-lg ${
                   plan.highlight ? 'border-purple bg-purple/10' : 'border-ivory'
                 }`}
               >
                 <Heading level={3} className="text-ivory mb-2">{plan.name}</Heading>
-                <div className="text-3xl font-bold text-purple mb-2">{plan.price}</div>
-                <Paragraph size="sm" className="text-gray-300 mb-6">{plan.reports} reports/month</Paragraph>
+                <div className="text-3xl font-bold text-purple mb-1">{plan.price}</div>
+                <Paragraph size="sm" className="text-gray-300 mb-6">/month</Paragraph>
+                <Paragraph size="sm" className="text-gray-400 mb-6">{plan.reports}</Paragraph>
                 <Button variant="secondary" className="w-full">
                   <Link href="#contact">Choose Plan</Link>
                 </Button>

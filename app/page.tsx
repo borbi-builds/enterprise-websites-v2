@@ -20,39 +20,39 @@ export default function Home() {
 
   const arms = [
     {
-      name: 'Marketing Arm',
+      name: 'Marketing',
       icon: '📊',
-      description: '[PLACEHOLDER: Marketing arm description]',
+      description: '62 qualified leads monthly, vetted for intent.',
       href: '/marketing',
-      stats: '[PLACEHOLDER: 62 Qualified Leads]',
+      stats: 'Pre-qualified. Vetted. Intent.',
     },
     {
-      name: 'Website Services Arm',
+      name: 'Website Services',
       icon: '💻',
-      description: '[PLACEHOLDER: Website services description]',
+      description: 'Design-first sites that convert 3x better.',
       href: '/website-services',
-      stats: '[PLACEHOLDER: Design-First]',
+      stats: 'Design-driven. Conversion-proven. Premium.',
     },
     {
-      name: 'Automation Arm',
+      name: 'Automation',
       icon: '⚙️',
-      description: '[PLACEHOLDER: Automation description]',
+      description: 'Automate workflows, save 20+ hours weekly.',
       href: '/automation',
-      stats: '[PLACEHOLDER: Workflow Automation]',
+      stats: 'Workflow. Intelligence. Scale.',
     },
     {
-      name: 'Agent Sales Arm',
+      name: 'Agent Sales',
       icon: '🤖',
-      description: '[PLACEHOLDER: Agent sales description]',
+      description: 'Pre-trained, audited, certified AI agents.',
       href: '/agent-sales',
-      stats: '[PLACEHOLDER: Pre-Trained AI]',
+      stats: 'Trained. Audited. Certified.',
     },
     {
-      name: 'Equity Research Arm',
+      name: 'Equity Research',
       icon: '📈',
-      description: '[PLACEHOLDER: Equity research description]',
+      description: 'Exclusive data with unmatched pick accuracy.',
       href: '/equity-research',
-      stats: '[PLACEHOLDER: Data-Driven Analysis]',
+      stats: 'Exclusive. Data-driven. Accurate.',
     },
   ];
 
@@ -61,14 +61,18 @@ export default function Home() {
       <Navbar siteName="Borbi Enterprises" navLinks={navLinks} />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-navy to-purple text-ivory py-20">
+      <section className="bg-gradient-to-br from-navy to-purple text-ivory py-32 relative overflow-hidden">
+        {/* Signature Element 1: Geometric Accent */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-ivory to-transparent opacity-20"></div>
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple/20 rounded-full blur-3xl"></div>
+        
         <Container>
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="max-w-2xl mx-auto text-center relative z-10">
             <Heading level={1} className="text-ivory mb-6">
-              [PLACEHOLDER: Hero Title]
+              Six integrated business arms, one unified platform.
             </Heading>
             <Paragraph size="lg" className="text-ivory mb-8">
-              [PLACEHOLDER: Hero Subtitle - Core value proposition]
+              Marketing, websites, automation, AI agents, equity research. Built for scale.
             </Paragraph>
             <div className="flex gap-4 justify-center flex-wrap">
               <Button variant="secondary">
@@ -83,20 +87,24 @@ export default function Home() {
       </section>
 
       {/* Arms Section */}
-      <section id="services" className="py-20 bg-ivory">
+      <section id="services" className="py-32 bg-ivory relative">
+        {/* Signature Element 2: Accent Line Pattern */}
+        <div className="absolute left-0 top-1/3 bottom-1/3 w-1 bg-gradient-to-b from-transparent via-purple to-transparent opacity-20"></div>
+        <div className="absolute right-0 top-2/3 bottom-0 w-1 bg-gradient-to-b from-purple to-transparent opacity-20"></div>
+        
         <Container>
-          <Heading level={2} className="text-center mb-12">
-            Our Multi-Arm Business Suite
+          <Heading level={2} className="text-center mb-16">
+            Six Integrated Business Arms
           </Heading>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {arms.map((arm) => (
-              <Card key={arm.name} className="hover:shadow-lg transition">
-                <div className="text-4xl mb-4">{arm.icon}</div>
+              <Card key={arm.name} className="hover:shadow-lg hover:scale-105 transition-all">
+                <div className="text-5xl mb-4">{arm.icon}</div>
                 <Heading level={3} className="mb-3">{arm.name}</Heading>
                 <Paragraph className="mb-4 text-gray-600">{arm.description}</Paragraph>
-                <p className="font-semibold text-purple mb-4">{arm.stats}</p>
+                <p className="font-semibold text-purple mb-6 text-sm">{arm.stats}</p>
                 <Button variant="primary">
-                  <Link href={arm.href}>Explore</Link>
+                  <Link href={arm.href}>Explore →</Link>
                 </Button>
               </Card>
             ))}
@@ -105,22 +113,27 @@ export default function Home() {
       </section>
 
       {/* How It Works */}
-      <section id="about" className="py-20 bg-charcoal text-ivory">
+      <section id="about" className="py-32 bg-charcoal text-ivory">
         <Container>
-          <Heading level={2} className="text-center text-ivory mb-12">
-            [PLACEHOLDER: How It Works]
+          <Heading level={2} className="text-center text-ivory mb-16">
+            How We Work
           </Heading>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[1, 2, 3, 4].map((step) => (
-              <div key={step} className="text-center">
-                <div className="w-12 h-12 bg-purple rounded-full flex items-center justify-center mx-auto mb-4 font-bold">
-                  {step}
+            {[
+              { num: 1, title: 'Understand', desc: 'We learn your business, goals, competition.' },
+              { num: 2, title: 'Strategy', desc: 'We build a tailored plan for your success.' },
+              { num: 3, title: 'Execute', desc: 'We deliver results on time, every time.' },
+              { num: 4, title: 'Scale', desc: 'We grow with you, adapt to your needs.' },
+            ].map((step) => (
+              <div key={step.num} className="text-center hover:scale-110 transition-transform">
+                <div className="w-16 h-16 bg-purple rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl hover:bg-purple/80">
+                  {step.num}
                 </div>
                 <Heading level={4} className="text-ivory mb-2">
-                  [PLACEHOLDER: Step {step}]
+                  {step.title}
                 </Heading>
                 <Paragraph size="sm" className="text-gray-400">
-                  [PLACEHOLDER: Step description]
+                  {step.desc}
                 </Paragraph>
               </div>
             ))}

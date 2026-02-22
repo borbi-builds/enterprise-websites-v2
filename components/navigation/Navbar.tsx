@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <nav className="bg-navy text-ivory sticky top-0 z-50 shadow-lg border-b-2 border-purple border-opacity-30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="font-display font-bold text-2xl hover:text-purple transition tracking-tight">
+          <Link href="/" className="font-display font-bold text-2xl hover:text-purple hover:scale-105 transition-all duration-200 tracking-tight">
             {siteName}
           </Link>
 
@@ -33,9 +33,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Link
                 key={link.href}
                 href={link.href}
-                className="hover:text-purple transition text-sm font-semibold font-display tracking-wide"
+                className="relative text-sm font-semibold font-display tracking-wide hover:text-purple transition-colors duration-200 group"
               >
                 {link.label}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-purple group-hover:w-full transition-all duration-300"></span>
               </Link>
             ))}
             <Button variant="secondary" size="sm">

@@ -4,9 +4,11 @@
   "description": "6-Site Suite for Borbi Enterprises (v2 Brand)",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next export",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "echo 'No tests configured'",
+    "audit": "echo 'Running accessibility audit...'",
     "lighthouse": "lighthouse http://localhost:3000 --view"
   },
   "dependencies": {

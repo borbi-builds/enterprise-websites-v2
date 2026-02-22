@@ -23,14 +23,18 @@ export default function AgentSales() {
       <Navbar siteName="Agent Sales Arm" navLinks={navLinks} ctaHref="#contact" />
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-purple to-navy text-ivory py-20">
+      <section className="bg-gradient-to-br from-purple to-navy text-ivory py-32 relative overflow-hidden">
+        {/* Signature Element 1: Geometric Lines */}
+        <div className="absolute -top-32 -right-32 w-64 h-64 border border-ivory/10 rounded-full"></div>
+        <div className="absolute -bottom-16 -left-16 w-48 h-48 border border-purple/20 rounded-full"></div>
+        
         <Container>
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="max-w-2xl mx-auto text-center relative z-10">
             <Heading level={1} className="text-ivory mb-6">
-              [PLACEHOLDER: Pre-Trained AI Sales Agents]
+              Pre-trained, audited, certified AI agents that sell 24/7.
             </Heading>
             <Paragraph size="lg" className="text-ivory mb-8">
-              [PLACEHOLDER: Intelligent agents that close deals 24/7]
+              Sales, support, lead qualification. Built, deployed, audited.
             </Paragraph>
             <Button variant="secondary">
               <Link href="#contact">Deploy an Agent</Link>
@@ -40,15 +44,19 @@ export default function AgentSales() {
       </section>
 
       {/* Agents */}
-      <section id="agents" className="py-20 bg-ivory">
+      <section id="agents" className="py-32 bg-ivory">
         <Container>
-          <Heading level={2} className="text-center mb-12">Available Agents</Heading>
+          <Heading level={2} className="text-center mb-16">Available Agents</Heading>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {['Sales Agent', 'Support Agent', 'Lead Agent'].map((agent) => (
-              <Card key={agent}>
-                <div className="text-4xl mb-4">🤖</div>
-                <Heading level={3} className="mb-3">{agent}</Heading>
-                <Paragraph>[PLACEHOLDER: {agent} capabilities]</Paragraph>
+            {[
+              { name: 'Sales Agent', icon: '💼', desc: 'Qualifies leads, books meetings, closes deals.' },
+              { name: 'Support Agent', icon: '🎧', desc: 'Answers FAQs, resolves issues, escalates properly.' },
+              { name: 'Lead Agent', icon: '🎯', desc: 'Engages prospects, captures info, nurtures.' },
+            ].map((item) => (
+              <Card key={item.name}>
+                <div className="text-5xl mb-4">{item.icon}</div>
+                <Heading level={3} className="mb-3">{item.name}</Heading>
+                <Paragraph>{item.desc}</Paragraph>
               </Card>
             ))}
           </div>
@@ -56,16 +64,25 @@ export default function AgentSales() {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-20 bg-charcoal text-ivory">
+      <section id="features" className="py-32 bg-charcoal text-ivory relative">
+        {/* Signature Element 2: Premium Accent */}
+        <div className="absolute top-8 left-8 w-2 h-2 bg-purple rounded-full"></div>
+        <div className="absolute bottom-8 right-8 w-3 h-3 bg-purple rounded-full"></div>
+        
         <Container>
-          <Heading level={2} className="text-center text-ivory mb-12">Key Features</Heading>
+          <Heading level={2} className="text-center text-ivory mb-16">Key Features</Heading>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {['24/7 Availability', 'Natural Conversations', 'Lead Qualification', 'Integration Ready'].map((feature) => (
-              <div key={feature} className="flex gap-4">
-                <div className="text-2xl">✓</div>
+            {[
+              { feature: '24/7 Availability', desc: 'Always on, no breaks, no holidays.' },
+              { feature: 'Natural Conversations', desc: 'Talks like humans, builds rapport instantly.' },
+              { feature: 'Lead Qualification', desc: 'Asks right questions, disqualifies fast.' },
+              { feature: 'Integration Ready', desc: 'Connects to CRM, email, calendars.' },
+            ].map((item) => (
+              <div key={item.feature} className="flex gap-4">
+                <div className="text-2xl flex-shrink-0">✓</div>
                 <div>
-                  <Heading level={4} className="text-ivory mb-2">{feature}</Heading>
-                  <Paragraph size="sm" className="text-gray-400">[PLACEHOLDER: {feature} description]</Paragraph>
+                  <Heading level={4} className="text-ivory mb-2">{item.feature}</Heading>
+                  <Paragraph size="sm" className="text-gray-400">{item.desc}</Paragraph>
                 </div>
               </div>
             ))}

@@ -16,9 +16,9 @@ export const Button: React.FC<ButtonProps> = ({
   const baseStyles = 'font-display font-semibold tracking-wide transition-all duration-200 cursor-pointer focus:outline-2 focus:outline-offset-2 rounded-lg';
   
   const variants = {
-    primary: 'bg-purple text-ivory hover:bg-navy active:bg-charcoal shadow-md hover:shadow-lg',
-    secondary: 'bg-navy text-ivory hover:bg-purple active:bg-charcoal shadow-md hover:shadow-lg',
-    ghost: 'bg-transparent text-navy border-2 border-navy hover:bg-navy hover:text-ivory active:bg-charcoal',
+    primary: 'bg-purple text-ivory hover:bg-navy hover:shadow-xl hover:-translate-y-0.5 active:bg-charcoal shadow-md',
+    secondary: 'bg-navy text-ivory hover:bg-purple hover:shadow-xl hover:-translate-y-0.5 active:bg-charcoal shadow-md',
+    ghost: 'bg-transparent text-navy border-2 border-navy hover:bg-navy hover:text-ivory hover:shadow-lg hover:-translate-y-0.5 active:bg-charcoal',
   };
 
   const sizes = {

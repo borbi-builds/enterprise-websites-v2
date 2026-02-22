@@ -13,12 +13,12 @@ export const Heading: React.FC<HeadingProps> = ({
 }) => {
   const Tag = `h${level}` as const;
   const sizes = {
-    1: 'text-5xl',
-    2: 'text-4xl',
-    3: 'text-3xl',
-    4: 'text-2xl',
-    5: 'text-xl',
-    6: 'text-lg',
+    1: 'text-5xl tracking-tighter',      // 52px, -1px letter-spacing
+    2: 'text-4xl tracking-tight',        // 36px, -0.5px letter-spacing
+    3: 'text-3xl tracking-tight',        // 28px, -0.5px letter-spacing
+    4: 'text-2xl tracking-normal',       // 24px
+    5: 'text-xl tracking-normal',        // 20px
+    6: 'text-lg tracking-wide',          // 18px
   };
 
   return (
@@ -40,13 +40,13 @@ export const Paragraph: React.FC<ParagraphProps> = ({
   size = 'base',
 }) => {
   const sizes = {
-    sm: 'text-sm',
-    base: 'text-base',
-    lg: 'text-lg',
+    sm: 'text-sm leading-snug',      // 14px, tight line height
+    base: 'text-base leading-relaxed',   // 16px, 1.6 line height (optimal)
+    lg: 'text-lg leading-relaxed',   // 18px, 1.6 line height
   };
 
   return (
-    <p className={`font-body text-charcoal ${sizes[size]} leading-relaxed ${className}`}>
+    <p className={`font-body text-charcoal ${sizes[size]} ${className}`}>
       {children}
     </p>
   );
